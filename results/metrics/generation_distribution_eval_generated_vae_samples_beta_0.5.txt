@@ -1,0 +1,21 @@
+=== Generation distribution evaluation (full DB1) ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+generated=C:\Individual Project\Muscle Activity Data Generation\results\generated_vae_samples_beta_0.5.npy
+n_eval=8
+real_total=3238
+generated_total=8
+
+--- Per-channel time-domain stats ---
+real_mean=[0.175484, -0.248575, -0.098519, 0.418251, 0.264070, 0.024900, -0.173267, -0.190673, 0.049687, -0.046380]
+gen_mean=[-0.194230, -0.233646, -0.272496, -0.236962, -0.207137, -0.187593, -0.244372, -0.206755, -0.225354, -0.219240]
+real_std=[0.805273, 0.329778, 0.609230, 1.947120, 1.229081, 0.784087, 0.794247, 0.619741, 0.993755, 0.713698]
+gen_std=[0.194163, 0.242554, 0.240598, 0.227482, 0.064792, 0.082168, 0.184653, 0.299408, 0.321584, 0.269092]
+abs_mean_diff=[0.369714, 0.014928, 0.173977, 0.655213, 0.471207, 0.212492, 0.071104, 0.016082, 0.275041, 0.172859]
+abs_std_diff=[0.611110, 0.087224, 0.368632, 1.719638, 1.164289, 0.701920, 0.609594, 0.320334, 0.672171, 0.444606]
+avg_abs_mean_diff=0.243262
+avg_abs_std_diff=0.669952
+
+--- Per-channel frequency-domain stats ---
+(mean absolute difference of mean FFT power spectrum)
+mean_spectral_power_diff=[0.919464, 0.067589, 0.301822, 6.358304, 2.415064, 1.020601, 1.006469, 0.476508, 1.396725, 0.663153]
+avg_mean_spectral_power_diff=1.462570

@@ -1,0 +1,44 @@
+=== Classifier: real test vs synthetic probe ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+vae_samples=C:\Individual Project\Muscle Activity Data Generation\results\generated_vae_samples_full_db1_1000.npy
+diffusion_samples=C:\Individual Project\Muscle Activity Data Generation\results\generated_diffusion_samples_full_db1_improved_1000.npy
+
+Important:
+- Synthetic samples are unconditional and UNLABELED.
+- No synthetic accuracy is reported.
+
+--- Training setup ---
+epochs=25
+batch_size=64
+optimizer=Adam(lr=0.001)
+seed=42
+device=cpu
+
+--- Real test performance (labeled) ---
+num_classes=23
+test_accuracy=0.152872
+test_balanced_accuracy=0.157096
+
+--- VAE synthetic (UNLABELED; unconditional) ---
+n_samples=1000
+Predicted class distribution (by count/proportion):
+  - class=3 (contig=2): count=168, proportion=0.168000
+  - class=8 (contig=7): count=117, proportion=0.117000
+  - class=7 (contig=6): count=98, proportion=0.098000
+  - class=17 (contig=16): count=84, proportion=0.084000
+  - class=2 (contig=1): count=75, proportion=0.075000
+average_prediction_confidence=0.341329
+top_predicted_class=3 (contig=2)
+mean_confidence_for_top_predicted_class=0.322371
+
+--- Diffusion synthetic (UNLABELED; unconditional) ---
+n_samples=1000
+Predicted class distribution (by count/proportion):
+  - class=11 (contig=10): count=197, proportion=0.197000
+  - class=8 (contig=7): count=178, proportion=0.178000
+  - class=1 (contig=0): count=127, proportion=0.127000
+  - class=12 (contig=11): count=90, proportion=0.090000
+  - class=9 (contig=8): count=72, proportion=0.072000
+average_prediction_confidence=0.347826
+top_predicted_class=11 (contig=10)
+mean_confidence_for_top_predicted_class=0.382358

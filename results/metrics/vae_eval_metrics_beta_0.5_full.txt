@@ -1,0 +1,7 @@
+n_eval=1000
+avg_mse=0.991979
+avg_pearson_corr=0.232185
+real_mean=0.099673
+real_std=1.139646
+reconstructed_mean=0.098647
+reconstructed_std=0.649159

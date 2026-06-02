@@ -1,0 +1,5 @@
+model,task_type,n_eval,mse,pearson_corr,real_mean,real_std,output_mean,output_std,metrics_file
+Diffusion (improved),denoising,1000,0.031011,0.958255,0.099673,1.139646,0.100055,1.121718,results\metrics\diffusion_eval_metrics_full_db1_improved.txt
+Transformer,reconstruction,1000,0.18551,0.888573,0.099673,1.139646,0.088308,1.030153,results\metrics\transformer_eval_metrics_full_db1.txt
+VAE,reconstruction,1000,0.408718,0.642425,0.099673,1.139646,0.08567,0.88518,results\metrics\vae_eval_metrics_full_db1.txt
+VAE (reconstruction eval),reconstruction,1000,0.406782,0.644017,0.099673,1.139646,0.084857,0.884199,results\metrics\vae_reconstruction_eval_full_db1.txt

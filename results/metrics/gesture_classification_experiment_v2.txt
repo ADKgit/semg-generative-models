@@ -1,0 +1,29 @@
+=== Gesture classification downstream experiment ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+num_classes=23
+train_size=15929, val_size=3298, test_size=3238
+epochs=20, batch_size=256, lr=0.001000, seed=123
+
+--- Setting A: train on REAL only ---
+train_accuracy=0.454391
+train_balanced_accuracy=0.468802
+val_accuracy=0.194967
+val_balanced_accuracy=0.209844
+test_accuracy=0.177270
+test_balanced_accuracy=0.193098
+
+--- Setting B: train on REAL + SYNTHETIC ---
+synthetic_file=C:\Individual Project\Muscle Activity Data Generation\results\generated_vae_samples_full_db1_1000.npy
+synthetic_labels=pseudo_labels_from_setting_A_model
+n_synth_used=1000
+train_accuracy=0.421230
+train_balanced_accuracy=0.431938
+val_accuracy=0.186173
+val_balanced_accuracy=0.202329
+test_accuracy=0.169240
+test_balanced_accuracy=0.181708
+
+Notes (for fairness / report writing):
+- Setting B uses pseudo-labels for synthetic windows (synthetic samples are typically unlabeled).
+- This can inflate or reduce gains depending on pseudo-label quality; report this clearly.
+- Test set is always REAL X_test (subject-wise split), so both settings are evaluated fairly on the same test data.

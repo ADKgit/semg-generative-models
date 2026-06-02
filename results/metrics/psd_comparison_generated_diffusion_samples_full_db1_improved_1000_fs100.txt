@@ -1,0 +1,12 @@
+=== PSD comparison (full DB1) ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+samples=C:\Individual Project\Muscle Activity Data Generation\results\generated_diffusion_samples_full_db1_improved_1000.npy
+n_eval=1000
+real_total=3238
+samples_total=1000
+fs=100.000000
+
+per_channel_avg_abs_psd_diff=0.007692,0.010921,0.006452,0.010112,0.011648,0.020358,0.003976,0.004220,0.006057,0.003133
+avg_abs_psd_diff=0.008457
+
+figure=C:\Individual Project\Muscle Activity Data Generation\results\figures\psd_comparison_generated_diffusion_samples_full_db1_improved_1000_fs100.png

@@ -1,0 +1,27 @@
+=== Synthetic diversity evaluation (unconditional samples) ===
+vae_file=C:\Individual Project\Muscle Activity Data Generation\results\generated_vae_samples_full_db1_1000.npy
+diffusion_file=C:\Individual Project\Muscle Activity Data Generation\results\generated_diffusion_samples_full_db1_improved_1000.npy
+window_shape_expected=(N,10,256)
+
+Metrics notes:
+- per_channel_std_over_(samples,time): std computed across all samples and timepoints, per channel
+- pairwise Pearson/distance: computed on a fixed random subset of 100 samples (seed=42), after flattening each window
+- low_diversity_flag: set True if mean pairwise Pearson correlation > 0.95
+
+--- VAE ---
+total_samples=1000
+per_channel_std_over_(samples,time)=0.729923, 0.752857, 0.644249, 0.484712, 0.532685, 0.547015, 0.762474, 0.677421, 0.588722, 0.677116
+pairwise_subset_n=100, seed=42
+pairwise_pearson_mean=0.037294
+pairwise_pearson_std=0.336042
+pairwise_euclidean_mean=39.385102
+low_diversity_flag(mean_corr>0.95)=False
+
+--- Diffusion ---
+total_samples=1000
+per_channel_std_over_(samples,time)=0.352394, 0.349868, 0.288222, 0.302522, 0.304623, 0.263296, 0.311287, 0.320886, 0.290022, 0.312785
+pairwise_subset_n=100, seed=42
+pairwise_pearson_mean=0.018503
+pairwise_pearson_std=0.172140
+pairwise_euclidean_mean=22.092345
+low_diversity_flag(mean_corr>0.95)=False

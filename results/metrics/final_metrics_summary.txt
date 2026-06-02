@@ -1,0 +1,103 @@
+Final metrics summary (auto-collected from results/metrics/)
+Date: 2026-04-13
+
+Important notes:
+- Window shape is (N, 10, 256): 10 channels, 256 samples per window.
+- The mean/std values are on your normalised data (unitless). Do not describe them as volts or seconds unless you confirm units and sampling rate from the dataset.
+- MSE and Pearson correlation are paired metrics (fair for reconstruction/denoising). They are not ideal for unconditional generation.
+
+============================================================
+1) Reconstruction / denoising results (paired evaluation)
+============================================================
+
+Diffusion (full DB1 improved) — denoising / x0 reconstruction style
+- File: results/metrics/diffusion_eval_metrics_full_db1_improved.txt
+- n_eval = 1000
+- avg_mse = 0.031011
+- avg_pearson_corr = 0.958255
+- real_mean/std = 0.099673 / 1.139646
+- reconstructed_mean/std = 0.100055 / 1.121718
+
+Transformer (full DB1) — reconstruction
+- File: results/metrics/transformer_eval_metrics_full_db1.txt
+- n_eval = 1000
+- avg_mse = 0.185510
+- avg_pearson_corr = 0.888573
+- real_mean/std = 0.099673 / 1.139646
+- reconstructed_mean/std = 0.088308 / 1.030153
+
+VAE (full DB1) — reconstruction
+- File: results/metrics/vae_eval_metrics_full_db1.txt
+- n_eval = 1000
+- avg_mse = 0.408718
+- avg_pearson_corr = 0.642425
+- real_mean/std = 0.099673 / 1.139646
+- reconstructed_mean/std = 0.085670 / 0.885180
+
+VAE (reconstruction eval, full DB1) — reconstruction (separate evaluator)
+- File: results/metrics/vae_reconstruction_eval_full_db1.txt
+- n_eval = 1000
+- avg_mse = 0.406782
+- avg_pearson_corr = 0.644017
+- real_mean/std = 0.099673 / 1.139646
+- reconstructed_mean/std = 0.084857 / 0.884199
+
+Quick comparison (paired tasks only):
+- Best (lowest MSE / highest Pearson): Diffusion (improved)
+- Next: Transformer
+- Next: VAE
+
+============================================================
+2) Generation / distribution results (unpaired evaluation)
+============================================================
+
+VAE generation distribution check (full DB1, 1000 samples)
+- File: results/metrics/generation_distribution_eval_generated_vae_samples_full_db1_1000.txt
+- Compared:
+  - real subset: n_eval = 1000 from X_test (real_total=3238)
+  - generated: generated_total = 1000 from results/generated_vae_samples_full_db1_1000.npy
+- Time-domain distribution differences:
+  - avg_abs_mean_diff = 0.140778
+  - avg_abs_std_diff  = 0.450423
+  - Note: generated std is lower than real std on most channels (generated signals are smoother / less variable).
+- Simple frequency-domain metric:
+  - avg_mean_spectral_power_diff = 1.387720
+
+PSD comparison plot + metric (VAE samples vs real)
+- File: results/metrics/psd_comparison_generated_vae_samples_full_db1_1000.txt
+- n_eval = 1000, fs = 1.0 (normalised frequency)
+- avg_abs_psd_diff = 0.722061
+- Figure saved to:
+  - results/figures/psd_comparison_generated_vae_samples_full_db1_1000.png
+
+Missing generation/distribution metrics (not found in results/metrics/):
+- Diffusion generation distribution metrics (e.g. generation_distribution_eval_*diffusion*.txt)
+- Transformer generation distribution metrics (e.g. generation_distribution_eval_*transformer*.txt)
+- PSD comparison metrics for diffusion/transformer samples
+
+============================================================
+3) Other metrics files present (older / small-sample runs)
+============================================================
+These exist in results/metrics/ but are not the main full-DB1 final comparison:
+- transformer_eval_metrics.txt (k=8)
+- diffusion_eval_metrics.txt (k=8)
+- vae_eval_metrics.txt (k=8)
+- vae_eval_metrics_improved.txt (k=8)
+- vae_eval_metrics_beta_0.1.txt (k=8)
+- vae_eval_metrics_beta_0.5.txt (k=8)
+- generation_distribution_eval_generated_vae_samples_full_db1.txt (n_eval=8)
+
+============================================================
+4) Simple final table (report-ready)
+============================================================
+Reconstruction / denoising (paired):
+- Diffusion (improved): MSE 0.0310, Pearson 0.9583, output std 1.1217
+- Transformer:          MSE 0.1855, Pearson 0.8886, output std 1.0302
+- VAE:                  MSE 0.4087, Pearson 0.6424, output std 0.8852
+
+Generation / distribution (unpaired):
+- VAE (1000 samples): avg_abs_mean_diff 0.1408, avg_abs_std_diff 0.4504, avg_abs_psd_diff 0.7221
+
+Fairness line to include in your report:
+- MSE and Pearson are fair for reconstruction/denoising because outputs are compared to the matching real input.
+- For unconditional generation (VAE/diffusion samples), paired MSE/Pearson against arbitrary real windows is not meaningful; distribution and PSD comparisons are better for generation quality.

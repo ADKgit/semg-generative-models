@@ -1,0 +1,8 @@
+=== MMD^2 evaluation (RBF kernel, unbiased estimator) ===
+real_subset_size=1000
+synthetic_subset_size=1000
+
+vae_mmd2=0.0468292
+diffusion_mmd2=0.133374
+sanity_floor_mmd2=-0.000812948
+shared_bandwidth=43.0564

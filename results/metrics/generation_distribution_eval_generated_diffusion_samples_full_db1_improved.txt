@@ -1,0 +1,50 @@
+=== Generation distribution evaluation (full DB1) ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+generated=C:\Individual Project\Muscle Activity Data Generation\results\generated_diffusion_samples_full_db1_improved.npy
+n_eval=8
+real_total=3238
+generated_total=8
+
+--- Per-channel time-domain stats ---
+real_mean=[0.175484, -0.248575, -0.098519, 0.418251, 0.264070, 0.024900, -0.173267, -0.190673, 0.049687, -0.046380]
+gen_mean=[-0.135740, -0.173148, -0.093092, -0.062154, -0.222976, -0.172538, -0.073756, -0.105260, 0.016396, -0.066593]
+real_std=[0.805273, 0.329778, 0.609230, 1.947120, 1.229081, 0.784087, 0.794247, 0.619741, 0.993755, 0.713698]
+gen_std=[0.299720, 0.307186, 0.293735, 0.304186, 0.184944, 0.212971, 0.238430, 0.288056, 0.300945, 0.247562]
+abs_mean_diff=[0.311224, 0.075427, 0.005427, 0.480405, 0.487046, 0.197438, 0.099512, 0.085413, 0.033291, 0.020213]
+abs_std_diff=[0.505554, 0.022592, 0.315495, 1.642934, 1.044138, 0.571116, 0.555817, 0.331686, 0.692810, 0.466136]
+avg_abs_mean_diff=0.179539
+avg_abs_std_diff=0.614828
+
+--- Per-channel frequency-domain stats ---
+(mean absolute difference of mean FFT power spectrum)
+mean_spectral_power_diff=[0.880150, 0.118610, 0.404241, 6.407094, 2.363115, 0.998926, 1.104235, 0.549473, 1.554835, 0.777097]
+avg_mean_spectral_power_diff=1.515778
+
+
+=== Diffusion generation distribution evaluation (full DB1 improved) ===
+dataset=C:\Individual Project\Muscle Activity Data Generation\data\processed\db1_windows_subject_split_normalized.npz
+generated=C:\Individual Project\Muscle Activity Data Generation\results\generated_diffusion_samples_full_db1_improved.npy
+real_n_eval=1000
+generated_n_eval=8
+real_total=3238
+generated_total=8
+
+--- Per-channel time-domain stats ---
+real_mean=[0.259543, 0.126859, -0.013526, 0.093278, 0.159251, 0.474433, 0.005809, 0.017336, -0.040328, -0.085924]
+gen_mean=[-0.135740, -0.173148, -0.093092, -0.062154, -0.222976, -0.172538, -0.073756, -0.105260, 0.016396, -0.066593]
+real_std=[1.273084, 1.147097, 0.942246, 1.127381, 1.163342, 1.828191, 0.865599, 0.950456, 0.852248, 0.751763]
+gen_std=[0.299720, 0.307186, 0.293735, 0.304186, 0.184944, 0.212971, 0.238430, 0.288056, 0.300945, 0.247562]
+abs_mean_diff=[0.395283, 0.300007, 0.079566, 0.155432, 0.382227, 0.646972, 0.079565, 0.122596, 0.056724, 0.019331]
+abs_std_diff=[0.973364, 0.839911, 0.648511, 0.823195, 0.978398, 1.615220, 0.627169, 0.662400, 0.551303, 0.504201]
+avg_abs_mean_diff=0.223770
+avg_abs_std_diff=0.822367
+
+--- Per-channel frequency-domain stats ---
+(mean absolute difference of mean FFT power spectrum)
+mean_spectral_power_diff=[2.648375, 1.801866, 1.253948, 1.884057, 1.921155, 5.801401, 1.140279, 1.310376, 1.004935, 0.828024]
+avg_mean_spectral_power_diff=1.959442
+
+--- PSD plot ---
+fs_hz=100.000000
+psd_figure=C:\Individual Project\Muscle Activity Data Generation\results\figures\psd_comparison_generated_diffusion_samples_full_db1_improved_fs100_run2.png
+
